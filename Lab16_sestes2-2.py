@@ -15,6 +15,20 @@ lines = path.read_text(encoding="utf-8").splitlines()
 reader = csv.reader(lines)
 header_row = next(reader)
 
+lons, lats, brightness, date = [], [], [], []
+for row in reader:
+    if len(lons) >= 1000:
+        break
+    try:
+        lon = float(row[0])
+        lat = float(row[1])
+        bright = float(row[2])
+        fire_date = row[5]
+    except ValueError:
+        print(f"Missing data for row: {row}")
+    else:
+        lons.append(lon)
+        lats.append(lat)
+        brightness.append(bright)
+        date.append(fire_date)
 
-for index, column_header in enumerate(header_row):
-    print(index, column_header)
