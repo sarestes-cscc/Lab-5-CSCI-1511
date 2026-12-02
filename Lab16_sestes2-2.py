@@ -32,3 +32,7 @@ for row in reader:
         brightness.append(bright)
         date.append(fire_date)
 
+print(lons[:10])
+print(lats[:5])
+print(brightness[:5])
+print(date[:5])
