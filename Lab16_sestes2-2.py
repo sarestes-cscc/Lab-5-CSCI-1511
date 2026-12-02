@@ -41,4 +41,4 @@ for row in reader:
 
 title = "Global Fires"
 fig = ex.scatter_geo(lon=lons, lat=lats, color=mags, hover_name=date, title=title)
-fig.show()
+fig.write_html("global_fires.html")
